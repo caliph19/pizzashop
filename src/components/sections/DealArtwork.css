@@ -1,0 +1,46 @@
+.deal-artwork__deal-artwork {display: grid;
+  grid-template-columns: repeat(var(--deal-artwork-columns, 2), minmax(0, 1fr));
+  grid-auto-rows: auto;
+  align-content: center;
+  gap: 8px;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 103, 56, 0.18), transparent 65%),
+    #191919;}
+
+.deal-artwork__deal-artwork img {width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  min-height: 0;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;}
+
+.deal-artwork__deal-artwork .deal-artwork__deal-artwork__item--bottle {object-fit: contain;}
+
+.deal-artwork__deal-artwork--popup {
+  width: 104px;
+  height: 104px;
+  aspect-ratio: auto;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+}
+
+.deal-artwork__deal-artwork--popup img {
+  border-radius: 8px;
+}
+
+.deal-artwork__deal-artwork--popup {width: 104px;
+  height: 104px;
+  aspect-ratio: auto;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;}
+
+.deal-artwork__deal-artwork--popup img {border-radius: 8px;}

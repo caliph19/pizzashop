@@ -1,11 +1,12 @@
+import './SiteFooter.css'
 import { motion } from 'framer-motion'
 import { restaurantConfig } from '../../config'
 import { sectionReveal, staggerContainer, staggerItem } from '../../utils/motion'
 
 export default function SiteFooter({ onCartOpen }) {
   return (
-    <motion.footer className="site-footer" {...sectionReveal}>
-      <motion.div className="section-shell footer-inner" {...staggerContainer}>
+    <motion.footer className="site-footer__site-footer" {...sectionReveal}>
+      <motion.div className="site-footer__section-shell site-footer__footer-inner" {...staggerContainer}>
         <motion.div {...staggerItem}>
           <h3>{restaurantConfig.name}</h3>
           <p>Fresh Pizza. Bold Flavour.</p>
@@ -31,7 +32,7 @@ export default function SiteFooter({ onCartOpen }) {
         </motion.div>
       </motion.div>
 
-      <motion.div className="section-shell footer-bottom" {...staggerItem}>
+      <motion.div className="site-footer__section-shell site-footer__footer-bottom" {...staggerItem}>
         © 2026 Food Mood. All Rights Reserved.
       </motion.div>
     </motion.footer>

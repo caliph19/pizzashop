@@ -1,18 +1,19 @@
+import './HeroSection.css'
 import { motion } from 'framer-motion'
 import { Sparkles, Truck } from 'lucide-react'
 import { staggerContainer, staggerItem } from '../../utils/motion'
 
-export default function HeroSection() {
+export default function HeroSection({ content }) {
   return (
-    <motion.section className="hero hero-section section-shell" {...staggerContainer}>
-      <motion.div className="hero-copy" {...staggerContainer}>
+    <motion.section className="hero-section__hero hero-section__root hero-section__section-shell" {...staggerContainer}>
+      <motion.div className="hero-section__hero-copy" {...staggerContainer}>
         <motion.div
-          className="eyebrow"
+          className="hero-section__eyebrow"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="eyebrow-dash" />
+          <span className="hero-section__eyebrow-dash" />
           <Sparkles size={14} /> FRESH FROM THE OVEN
         </motion.div>
         <motion.h1
@@ -20,9 +21,9 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          The original taste of <span>great pizza.</span>
+          {content.heroLead} <span>{content.heroHighlight}</span>
         </motion.h1>
-        <motion.div className="hero-stats" {...staggerContainer}>
+        <motion.div className="hero-section__hero-stats" {...staggerContainer}>
           <motion.div {...staggerItem}>
             <strong>11 AM — 10 PM</strong>
             <span>Open every day</span>
@@ -35,17 +36,17 @@ export default function HeroSection() {
       </motion.div>
 
       <motion.div
-        className="hero-visual"
+        className="hero-section__hero-visual"
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.7 }}
       >
-        <div className="steam-effect" aria-hidden="true">
+        <div className="hero-section__steam-effect" aria-hidden="true">
           <span />
           <span />
           <span />
         </div>
-        <div className="badge badge-right">
+        <div className="hero-section__badge hero-section__badge-right">
           <Truck size={14} />
           <span><strong>Hot &amp; fresh</strong><small>At your doorstep</small></span>
         </div>

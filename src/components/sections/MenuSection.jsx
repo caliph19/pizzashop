@@ -1,6 +1,8 @@
+import './MenuSection.css'
 import { motion } from 'framer-motion'
 import { Plus, Search } from 'lucide-react'
 import { sectionReveal, staggerItem } from '../../utils/motion'
+import { getDiscountedPrice, getLowestProductBasePrice } from '../../utils/pricing'
 import DealArtwork from './DealArtwork'
 
 const getCategoryLabel = (category) => {
@@ -37,13 +39,13 @@ export default function MenuSection({
   const showingDeals = activeCategory === 'pizza-deals' || activeCategory === 'burger-deals'
 
   return (
-    <motion.section id="menu" className="section-shell menu-section" {...sectionReveal}>
-      <motion.div className="section-header sticky-header" {...staggerItem}>
+    <motion.section id="menu" className="menu-section__section-shell menu-section__menu-section" {...sectionReveal}>
+      <motion.div className="menu-section__section-header menu-section__sticky-header" {...staggerItem}>
         <motion.div {...staggerItem}>
-          <span className="kicker">Fresh Menu</span>
+          <span className="menu-section__kicker">Fresh Menu</span>
           <h2>{searchTerm ? `Search results for "${searchTerm}"` : 'Complete menu'}</h2>
         </motion.div>
-        <motion.label className="search-box" aria-label="Search products" {...staggerItem}>
+        <motion.label className="menu-section__search-box" aria-label="Search products" {...staggerItem}>
           <Search size={16} />
           <input
             value={searchTerm}
@@ -54,12 +56,12 @@ export default function MenuSection({
         </motion.label>
       </motion.div>
 
-      <div className="category-nav" aria-label="Category filters">
+      <div className="menu-section__category-nav" aria-label="Category filters">
         {categories.map((category) => (
           <motion.button
             key={category}
             type="button"
-            className={category === activeCategory ? 'category-btn active' : 'category-btn'}
+            className={category === activeCategory ? 'menu-section__category-btn menu-section__active' : 'menu-section__category-btn'}
             onClick={() => onCategoryChange(category)}
             whileHover={{ y: -2, scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
@@ -70,29 +72,29 @@ export default function MenuSection({
       </div>
 
       {showingDeals ? (
-        <div className="product-grid menu-grid menu-deal-grid">
+        <div className="menu-section__product-grid menu-section__menu-grid">
           {deals.map((deal) => (
             <motion.article
               key={deal.id}
-              className="product-card menu-item-card menu-deal-item"
+              className="menu-section__product-card menu-section__menu-item-card menu-section__menu-deal-item"
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35 }}
             >
               <DealArtwork deal={deal} variant="popup" />
-              <div className="menu-item-body">
-                <button type="button" className="menu-item-info" onClick={() => onDealSelect(deal)}>
+              <div className="menu-section__menu-item-body">
+                <button type="button" className="menu-section__menu-item-info" onClick={() => onDealSelect(deal)}>
                   <h3>{deal.title}</h3>
                   <p>{deal.items}</p>
                 </button>
-                <div className="card-bottom">
-                  <div className="price-meta">
+                <div className="menu-section__card-bottom">
+                  <div className="menu-section__price-meta">
                     <strong>{formatPrice(deal.price)}</strong>
                   </div>
                   <button
                     type="button"
-                    className="growing-btn"
+                    className="menu-section__growing-btn"
                     aria-label={`Customize ${deal.title}`}
                     onClick={() => onDealSelect(deal)}
                   >
@@ -104,39 +106,41 @@ export default function MenuSection({
           ))}
         </div>
       ) : items.length === 0 ? (
-        <div className="empty-state">No dishes match your search. Try another keyword.</div>
+        <div className="menu-section__empty-state">No dishes match your search. Try another keyword.</div>
       ) : (
-        <div className="product-grid menu-grid">
+        <div className="menu-section__product-grid menu-section__menu-grid">
           {items.map((item) => (
             <motion.article
               key={item.id}
-              className="product-card menu-item-card"
+              className="menu-section__product-card menu-section__menu-item-card"
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35 }}
             >
-              <button type="button" className="menu-item-image" onClick={() => onProductOpen(item)}>
+              <button type="button" className="menu-section__menu-item-image" onClick={() => onProductOpen(item)}>
                 <img src={item.image} alt={item.name} />
               </button>
 
-              <div className="menu-item-body">
-                <button type="button" className="menu-item-info" onClick={() => onProductOpen(item)}>
+              <div className="menu-section__menu-item-body">
+                <button type="button" className="menu-section__menu-item-info" onClick={() => onProductOpen(item)}>
                   <h3>{item.name}</h3>
                   <p>{item.description}</p>
                 </button>
-                <div className="card-bottom">
-                  <div className="price-meta">
+                <div className="menu-section__card-bottom">
+                  <div className="menu-section__price-meta">
                     {item.category === 'pizza' && <span>From</span>}
-                    <strong>
-                      {item.category === 'pizza'
-                        ? formatPrice(Math.min(...Object.values(item.sizes)))
-                        : formatPrice(item.price)}
-                    </strong>
+                    {item.discountPercent > 0 && (
+                      <del>{formatPrice(getLowestProductBasePrice(item))}</del>
+                    )}
+                    <strong>{formatPrice(getDiscountedPrice(
+                      getLowestProductBasePrice(item),
+                      item.discountPercent,
+                    ))}</strong>
                   </div>
                   <button
                     type="button"
-                    className="growing-btn"
+                    className="menu-section__growing-btn"
                     aria-label={`Customize ${item.name}`}
                     onClick={() => onProductOpen(item)}
                   >

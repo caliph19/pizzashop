@@ -1,5 +1,9 @@
-import HomePage from './pages/HomePage'
+import './App.css'
+import AdminPage from './pages/admin/AdminPage'
+import HomePage from './pages/HomePage/HomePage'
 
 export default function App() {
-  return <HomePage />
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+
+  return path === '/admin' ? <AdminPage /> : <HomePage />
 }

@@ -1,22 +1,24 @@
+import './HomePage.css'
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import { MessageCircle, ShoppingCart } from 'lucide-react'
-import { restaurantConfig } from '../config'
-import { categories, deals, menuItems } from '../data/menu'
-import AboutSection from '../components/sections/AboutSection'
-import ContactSection from '../components/sections/ContactSection'
-import DealsSection from '../components/sections/DealsSection'
-import HeroSection from '../components/sections/HeroSection'
-import MenuSection from '../components/sections/MenuSection'
-import PopularSection from '../components/sections/PopularSection'
-import PromoSection from '../components/sections/PromoSection'
-import SiteFooter from '../components/sections/SiteFooter'
-import SiteHeader from '../components/sections/SiteHeader'
-import CheckoutPopup from '../components/popups/CheckoutPopup'
-import OrderReviewPopup from '../components/popups/OrderReviewPopup'
-import ProductOptionsPopup from '../components/popups/ProductOptionsPopup'
-import YourOrderPopup from '../components/popups/YourOrderPopup'
-import '../App.css'
+import { restaurantConfig } from '../../config'
+import { categories, deals } from '../../data/menu'
+import AboutSection from '../../components/sections/AboutSection'
+import ContactSection from '../../components/sections/ContactSection'
+import DealsSection from '../../components/sections/DealsSection'
+import HeroSection from '../../components/sections/HeroSection'
+import MenuSection from '../../components/sections/MenuSection'
+import PopularSection from '../../components/sections/PopularSection'
+import PromoSection from '../../components/sections/PromoSection'
+import SiteFooter from '../../components/sections/SiteFooter'
+import SiteHeader from '../../components/sections/SiteHeader'
+import CheckoutPopup from '../../components/popups/CheckoutPopup'
+import OrderReviewPopup from '../../components/popups/OrderReviewPopup'
+import ProductOptionsPopup from '../../components/popups/ProductOptionsPopup'
+import YourOrderPopup from '../../components/popups/YourOrderPopup'
+import { loadHomepageContent, loadMenuItems } from '../../utils/adminStorage'
+import { getDiscountedPrice } from '../../utils/pricing'
 
 const formatPrice = (value) => `${restaurantConfig.currency} ${Number(value || 0).toLocaleString()}`
 
@@ -74,6 +76,8 @@ const buildOrderMessage = ({ customer, cart, orderType, deliveryFee, subtotal, t
 }
 
 function HomePage() {
+  const [menuItems] = useState(() => loadMenuItems())
+  const [homepageContent] = useState(() => loadHomepageContent())
   const [activeCategory, setActiveCategory] = useState('all')
   const [searchTerm, setSearchTerm] = useState('')
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
@@ -144,7 +148,7 @@ function HomePage() {
 
   const popularItems = useMemo(
     () => menuItems.filter((item) => item.popular).slice(0, 4),
-    [],
+    [menuItems],
   )
 
   const filteredProducts = useMemo(() => {
@@ -158,7 +162,7 @@ function HomePage() {
           .includes(searchTerm.toLowerCase())
       return categoryMatch && searchMatch
     })
-  }, [activeCategory, searchTerm])
+  }, [activeCategory, menuItems, searchTerm])
 
   const filteredDeals = useMemo(
     () => deals.filter((deal) => (
@@ -275,7 +279,10 @@ function HomePage() {
       sizeLabel:
         selectedProduct.category === 'pizza' ? getSizeLabel(activeSize) : '',
       quantity: Number(selectedProduct.quantity) || 1,
-      price: basePrice + extraFee,
+      price: getDiscountedPrice(
+        basePrice + extraFee,
+        selectedProduct.discountPercent,
+      ),
       hasExtraTopping: Boolean(selectedProduct.extraTopping),
       extraToppingFee: extraFee,
     })
@@ -378,7 +385,7 @@ function HomePage() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="app-shell">
+    <div className="home-page__app-shell">
       <SiteHeader
         cart={cart}
         mobileNavOpen={mobileNavOpen}
@@ -389,8 +396,8 @@ function HomePage() {
       />
 
       <main id="top">
-        <div className="landing-frame">
-          <HeroSection />
+        <div className="home-page__landing-frame">
+          <HeroSection content={homepageContent} />
           <PopularSection
             items={popularItems}
             formatPrice={formatPrice}
@@ -415,7 +422,7 @@ function HomePage() {
           formatPrice={formatPrice}
           onDealSelect={openDealModal}
         />
-        <PromoSection onCartOpen={() => setCartOpen(true)} />
+        <PromoSection content={homepageContent} onCartOpen={() => setCartOpen(true)} />
         <AboutSection />
         <ContactSection restaurantConfig={restaurantConfig} onWhatsApp={openGeneralWhatsApp} />
       </main>
@@ -481,7 +488,7 @@ function HomePage() {
 
       <motion.button
         type="button"
-        className="floating-whatsapp"
+        className="home-page__floating-whatsapp"
         onClick={floatingWhatsAppAction}
         aria-label="Order on WhatsApp"
         whileHover={{ scale: 1.06, y: -3 }}
@@ -491,7 +498,7 @@ function HomePage() {
         <span>Order Now</span>
       </motion.button>
 
-      <div className="mobile-cart-bar">
+      <div className="home-page__mobile-cart-bar">
         {cart.length > 0 ? (
           <motion.button
             type="button"

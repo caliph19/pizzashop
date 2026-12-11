@@ -1,3 +1,4 @@
+import './DealArtwork.css'
 import { motion } from 'framer-motion'
 import { menuItems } from '../../data/menu'
 
@@ -6,7 +7,7 @@ const menuItemsById = new Map(menuItems.map((item) => [item.id, item]))
 export default function DealArtwork({ deal, variant = 'card' }) {
   return (
     <div
-      className={`deal-artwork deal-artwork--${variant}`}
+      className={`deal-artwork__deal-artwork deal-artwork__deal-artwork--${variant}`}
       role="img"
       aria-label={`${deal.title}: ${deal.items}`}
       style={{ '--deal-artwork-columns': deal.imageItems.length > 4 ? 3 : 2 }}
@@ -21,7 +22,7 @@ export default function DealArtwork({ deal, variant = 'card' }) {
         return (
           <motion.img
             key={`${itemId}-${index}`}
-            className={itemId === 'litre-drink' ? 'deal-artwork__item--bottle' : undefined}
+            className={itemId === 'litre-drink' ? 'deal-artwork__deal-artwork__item--bottle' : undefined}
             src={item.image}
             alt=""
             loading="lazy"

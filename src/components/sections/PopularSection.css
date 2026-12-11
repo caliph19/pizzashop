@@ -1,0 +1,228 @@
+.popular-section__section-shell {width: min(1440px, calc(100% - 32px));
+    margin: 0 auto;
+    padding-top: 15px;}
+
+.popular-section__growing-btn {border: 0;
+  outline: 0;}
+
+.popular-section__kicker {display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #ffb38b;
+  font-weight: 700;}
+
+.popular-section__growing-btn {display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 0.92rem 1.3rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  font-weight: 700;}
+
+.popular-section__growing-btn:hover {transform: translateY(-1px);}
+
+.popular-section__section-header {display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;}
+
+.popular-section__section-header h2 {margin: 8px 0 0;
+  font-size: clamp(2rem, 2.5vw, 2.8rem);
+  letter-spacing: -0.04em;}
+
+.popular-section__section-link {display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffb38b;
+  font-weight: 700;}
+
+.popular-section__product-grid {display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;}
+
+.popular-section__popular-grid {margin-top: 18px;}
+
+.popular-section__product-card {background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 26px 45px rgba(0, 0, 0, 0.08);}
+
+.popular-section__product-card:hover {transform: translateY(-4px);
+  border-color: rgba(255, 160, 80, 0.3);}
+
+.popular-section__card-visual {position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;}
+
+.popular-section__card-visual img {height: 210px;
+  object-fit: cover;}
+
+.popular-section__chip {position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(9, 9, 9, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.72rem;
+  font-weight: 700;}
+
+.popular-section__card-body {padding: 18px 18px 16px;}
+
+.popular-section__card-body h3 {margin: 0;
+  font-size: 1.2rem;}
+
+.popular-section__card-body p {margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.7);
+  min-height: 52px;
+  line-height: 1.6;}
+
+.popular-section__card-bottom {display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;}
+
+.popular-section__price-meta {display: flex;
+  flex-direction: column;
+  gap: 4px;}
+
+.popular-section__price-meta span {font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.58);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;}
+
+.popular-section__price-meta del {color: rgba(255, 255, 255, 0.48);
+  font-size: 0.68rem;}
+
+.popular-section__price-meta strong {font-size: 1.2rem;}
+
+.popular-section__growing-btn {background: linear-gradient(135deg, #f0542e, #ff9c5d);
+  color: #fff;}
+
+@media (max-width: 1024px) {
+.popular-section__product-grid {grid-template-columns: repeat(2, minmax(0, 1fr));}
+}
+
+@media (max-width: 768px) {
+.popular-section__product-grid {grid-template-columns: 1fr;}
+}
+
+.popular-section__popular-section {position: relative;
+  z-index: 2;
+  padding: 20px 20px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background: rgba(23, 23, 23, 0.32);}
+
+.popular-section__popular-section .popular-section__section-header {align-items: end;
+  margin-bottom: 44px;}
+
+.popular-section__popular-section .popular-section__section-header h2 {margin-top: 3px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  letter-spacing: -0.035em;}
+
+.popular-section__popular-section .popular-section__kicker {color: #ee5550;
+  font-size: 0.65rem;}
+
+.popular-section__popular-grid {gap: 16px;
+  margin-top: 0;}
+
+.popular-section__popular-card {position: relative;
+  overflow: visible;
+  border-radius: 15px;
+  background: rgba(22, 22, 22, 0.58);}
+
+.popular-section__popular-card .popular-section__card-visual {position: absolute;
+  z-index: 1;
+  top: -38px;
+  left: 50%;
+  width: 88px;
+  height: 88px;
+  overflow: hidden;
+  border: 4px solid #373737;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);}
+
+.popular-section__popular-card .popular-section__card-visual img {width: 100%;
+  height: 100%;
+  object-fit: cover;}
+
+.popular-section__popular-card .popular-section__chip {display: none;}
+
+.popular-section__popular-card .popular-section__card-body {padding: 56px 16px 14px;}
+
+.popular-section__popular-card .popular-section__card-body h3 {font-size: 0.94rem;}
+
+.popular-section__popular-card .popular-section__card-body p {min-height: 38px;
+  margin-top: 5px;
+  font-size: 0.72rem;
+  line-height: 1.4;}
+
+.popular-section__popular-card .popular-section__card-bottom {margin-top: 10px;}
+
+.popular-section__popular-card .popular-section__price-meta span {display: none;}
+
+.popular-section__popular-card .popular-section__price-meta strong {color: #ef5550;
+  font-size: 0.9rem;}
+
+.popular-section__popular-card .popular-section__price-meta del {font-size: 0.62rem;}
+
+.popular-section__popular-card .popular-section__growing-btn {display: inline-flex;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  gap: 0;
+  border-radius: 50%;
+  background: #ed4240;
+  line-height: 1;}
+
+.popular-section__popular-card .popular-section__growing-btn {font-size: 0;}
+
+.popular-section__popular-card .popular-section__growing-btn svg {width: 15px;
+  height: 15px;}
+
+@media (max-width: 768px) {
+.popular-section__popular-section {padding: 18px 14px 20px;
+    border-radius: 18px;}
+}
+
+@media (max-width: 768px) {
+.popular-section__popular-grid {grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 48px;}
+}
+
+@media (max-width: 768px) {
+.popular-section__popular-section .popular-section__section-header {margin-bottom: 44px;}
+}
+
+@media (max-width: 380px) {
+.popular-section__popular-grid {grid-template-columns: 1fr;}
+}
+
+@media (max-width: 768px) {
+.popular-section__section-header .popular-section__section-link {gap: 4px;
+    font-size: 0.76rem;
+    white-space: nowrap;}
+}
+
+@media (max-width: 768px) {
+.popular-section__section-header .popular-section__section-link svg {width: 14px;
+    height: 14px;}
+}
