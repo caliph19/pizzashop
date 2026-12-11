@@ -70,17 +70,10 @@ export default function SiteHeader({
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       >
-<<<<<<< HEAD
-        <div className="section-shell nav-inner">
-          <motion.a href="#top" className="brand" aria-label="Food Mood home" whileHover={{ scale: 1.03 }}>
-            <span className="brand-mark">PS</span>
-            <span>The Pizza Shop</span>
-=======
         <div className="site-header__section-shell site-header__nav-inner">
           <motion.a href="#top" className="site-header__brand" aria-label="Food Mood home" whileHover={{ scale: 1.03 }}>
             <span className="site-header__brand-mark">FM</span>
             <span>Food Mood</span>
->>>>>>> 379944e (updated)
           </motion.a>
 
           <div className="site-header__nav-actions">
